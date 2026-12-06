@@ -25,6 +25,8 @@
            class="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2 focus:border-berry focus:outline-none focus:ring-2 focus:ring-berry/30">
 
     <button class="mt-6 w-full rounded-lg bg-berry px-4 py-2.5 font-semibold text-white hover:bg-berry-dark">Masuk</button>
+    <p class="mt-4 text-sm text-ink/60">Email: admin@tokokue.test</p>
+    <p class="text-sm text-ink/60">Password: admin12345</p> 
     <a href="{{ route('home') }}" class="mt-4 block text-center text-sm text-ink/60 hover:text-berry">Kembali ke website</a>
   </form>
 </div>
