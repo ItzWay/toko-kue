@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Gallery;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class GalleryController extends Controller
 {
@@ -38,7 +38,7 @@ class GalleryController extends Controller
             'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], $this->messages());
 
-        $data['image'] = $request->file('image')->store('galleries', 'public');
+        $data['image'] = MediaStorage::store($request->file('image'), 'galleries');
         Gallery::create($data);
 
         return redirect()->route('admin.galleries.index')->with('success', 'Foto galeri berhasil ditambahkan.');
@@ -58,8 +58,8 @@ class GalleryController extends Controller
         ], $this->messages());
 
         if ($request->hasFile('image')) {
-            Storage::disk('public')->delete($gallery->image);
-            $data['image'] = $request->file('image')->store('galleries', 'public');
+            MediaStorage::delete($gallery->image);
+            $data['image'] = MediaStorage::store($request->file('image'), 'galleries');
         } else {
             unset($data['image']);
         }
@@ -71,7 +71,7 @@ class GalleryController extends Controller
 
     public function destroy(Gallery $gallery)
     {
-        Storage::disk('public')->delete($gallery->image);
+        MediaStorage::delete($gallery->image);
         $gallery->delete();
 
         return redirect()->route('admin.galleries.index')->with('success', 'Foto galeri berhasil dihapus.');

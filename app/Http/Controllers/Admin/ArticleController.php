@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ArticleController extends Controller
@@ -50,7 +50,7 @@ class ArticleController extends Controller
         $data['slug'] = Str::slug($data['title']).'-'.Str::lower(Str::random(4));
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('articles', 'public');
+            $data['image'] = MediaStorage::store($request->file('image'), 'articles');
         }
 
         Article::create($data);
@@ -68,10 +68,8 @@ class ArticleController extends Controller
         $data = $request->validate($this->rules(), $this->messages());
 
         if ($request->hasFile('image')) {
-            if ($article->image) {
-                Storage::disk('public')->delete($article->image);
-            }
-            $data['image'] = $request->file('image')->store('articles', 'public');
+            MediaStorage::delete($article->image);
+            $data['image'] = MediaStorage::store($request->file('image'), 'articles');
         } else {
             unset($data['image']);
         }
@@ -83,9 +81,7 @@ class ArticleController extends Controller
 
     public function destroy(Article $article)
     {
-        if ($article->image) {
-            Storage::disk('public')->delete($article->image);
-        }
+        MediaStorage::delete($article->image);
         $article->delete();
 
         return redirect()->route('admin.articles.index')->with('success', 'Artikel berhasil dihapus.');

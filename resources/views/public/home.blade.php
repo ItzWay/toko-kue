@@ -12,7 +12,6 @@
     <a href="#" class="font-display text-lg font-extrabold text-butter">{{ $profile->name ?? 'Toko Kue' }}</a>
     <div class="flex items-center gap-5 text-sm">
       <a href="#produk" class="hover:text-butter">Produk</a>
-      <a href="#galeri" class="hover:text-butter">Galeri</a>
       <a href="#artikel" class="hover:text-butter">Artikel</a>
       <a href="#kontak" class="hover:text-butter">Kontak</a>
       <a href="{{ route('login') }}" class="rounded-lg bg-butter px-3 py-1.5 font-semibold text-ink">Admin</a>

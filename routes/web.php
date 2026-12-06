@@ -8,11 +8,13 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MediaController;
 use Illuminate\Support\Facades\Route;
 
 // Website publik
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/artikel/{slug}', [HomeController::class, 'article'])->name('article.show');
+Route::get('/storage/{path}', [MediaController::class, 'show'])->where('path', '.*')->name('storage.file');
 
 // Autentikasi manual
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

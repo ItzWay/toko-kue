@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
@@ -54,7 +54,7 @@ class ProductController extends Controller
         $data['is_available'] = $request->boolean('is_available');
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('products', 'public');
+            $data['image'] = MediaStorage::store($request->file('image'), 'products');
         }
 
         Product::create($data);
@@ -73,10 +73,8 @@ class ProductController extends Controller
         $data['is_available'] = $request->boolean('is_available');
 
         if ($request->hasFile('image')) {
-            if ($product->image) {
-                Storage::disk('public')->delete($product->image);
-            }
-            $data['image'] = $request->file('image')->store('products', 'public');
+            MediaStorage::delete($product->image);
+            $data['image'] = MediaStorage::store($request->file('image'), 'products');
         } else {
             unset($data['image']);
         }
@@ -88,9 +86,7 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
-        if ($product->image) {
-            Storage::disk('public')->delete($product->image);
-        }
+        MediaStorage::delete($product->image);
         $product->delete();
 
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil dihapus.');

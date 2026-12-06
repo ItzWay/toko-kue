@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\CompanyProfile;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class CompanyProfileController extends Controller
 {
@@ -42,10 +42,8 @@ class CompanyProfileController extends Controller
         $profile = CompanyProfile::firstOrNew();
 
         if ($request->hasFile('logo')) {
-            if ($profile->logo) {
-                Storage::disk('public')->delete($profile->logo);
-            }
-            $data['logo'] = $request->file('logo')->store('logo', 'public');
+            MediaStorage::delete($profile->logo);
+            $data['logo'] = MediaStorage::store($request->file('logo'), 'logo');
         } else {
             unset($data['logo']);
         }
