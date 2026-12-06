@@ -53,3 +53,4 @@ Push project ke GitHub (public), lalu di Wasmer pilih deploy dari repository Git
 
 Login → Dashboard → Tambah produk (dengan foto) → Ubah produk → Hapus produk → Cetak PDF → Logout.
 "# toko-kue" 
+"# toko-kue" 
