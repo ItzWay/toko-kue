@@ -41,7 +41,7 @@
       <li><a class="text-berry hover:underline" href="{{ route('admin.profile.edit') }}">Ubah profil usaha</a></li>
       <li><a class="text-berry hover:underline" href="{{ route('admin.products.create') }}">Tambah produk</a></li>
       <li><a class="text-berry hover:underline" href="{{ route('admin.articles.create') }}">Tulis artikel</a></li>
-      <li><a class="text-berry hover:underline" href="{{ route('admin.galleries.create') }}">Unggah foto galeri</a></li>
+      <!-- <li><a class="text-berry hover:underline" href="{{ route('admin.galleries.create') }}">Unggah foto galeri</a></li> -->
       <li><a class="text-berry hover:underline" target="_blank" href="{{ route('admin.reports.products') }}">Cetak laporan produk (PDF)</a></li>
     </ul>
   </section>
