@@ -11,10 +11,10 @@
     ['admin.profile.edit', 'Profil Usaha', 'admin.profile.*'],
     ['admin.products.index', 'Produk', 'admin.products.*'],
     ['admin.articles.index', 'Artikel', 'admin.articles.*'],
-    <!-- ['admin.galleries.index', 'Galeri', 'admin.galleries.*'], -->
   ];
 @endphp
 <div class="min-h-screen md:flex">
+        <!-- ['admin.galleries.index', 'Galeri', 'admin.galleries.*'], -->
   <aside class="bg-ink text-white md:w-60 md:min-h-screen md:shrink-0">
     <div class="flex items-center justify-between px-5 py-4 md:block">
       <a href="{{ route('admin.dashboard') }}" class="font-display text-xl font-extrabold text-butter">Manis Admin</a>
