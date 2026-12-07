@@ -11,7 +11,7 @@
     ['admin.profile.edit', 'Profil Usaha', 'admin.profile.*'],
     ['admin.products.index', 'Produk', 'admin.products.*'],
     ['admin.articles.index', 'Artikel', 'admin.articles.*'],
-    ['admin.galleries.index', 'Galeri', 'admin.galleries.*'],
+    <!-- ['admin.galleries.index', 'Galeri', 'admin.galleries.*'], -->
   ];
 @endphp
 <div class="min-h-screen md:flex">
