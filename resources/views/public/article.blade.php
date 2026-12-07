@@ -15,7 +15,12 @@
   <p class="text-sm text-ink/50">{{ $article->created_at->translatedFormat('d F Y') }}</p>
   <h1 class="mt-2 font-display text-4xl font-extrabold leading-tight">{{ $article->title }}</h1>
   @if ($article->image)
-    <img src="{{ asset('storage/'.$article->image) }}" alt="" class="mt-6 w-full rounded-2xl object-cover">
+    <div class="skeleton-box mt-6 min-h-[16rem] w-full overflow-hidden rounded-2xl">
+      <img src="{{ asset('storage/'.$article->image) }}" alt="{{ $article->title }}" decoding="async"
+           onload="this.closest('.skeleton-box').classList.add('is-loaded')"
+           onerror="this.closest('.skeleton-box').classList.add('is-error')"
+           class="skeleton-img w-full rounded-2xl object-cover transition duration-500">
+    </div>
   @endif
   <div class="mt-6 space-y-4 text-lg leading-relaxed">
     @foreach (preg_split('/\n\s*\n/', $article->content) as $para)

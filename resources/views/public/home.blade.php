@@ -32,9 +32,14 @@
     @else
       <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($products as $p)
-          <article class="overflow-hidden rounded-2xl bg-white">
+          <a href="{{ route('product.show', $p) }}" class="group block overflow-hidden rounded-2xl bg-white transition hover:shadow-lg">
             @if ($p->image)
-              <img src="{{ asset('storage/'.$p->image) }}" alt="{{ $p->name }}" class="h-52 w-full object-cover">
+              <div class="skeleton-box h-52 w-full overflow-hidden">
+                <img src="{{ asset('storage/'.$p->image) }}" alt="{{ $p->name }}" loading="lazy" decoding="async"
+                     onload="this.closest('.skeleton-box').classList.add('is-loaded')"
+                     onerror="this.closest('.skeleton-box').classList.add('is-error')"
+                     class="skeleton-img h-full w-full object-cover transition duration-500 group-hover:scale-105">
+              </div>
             @else
               <div class="flex h-52 items-center justify-center bg-butter/50 font-display text-xl font-bold text-berry">{{ $p->category }}</div>
             @endif
@@ -44,7 +49,7 @@
               <p class="mt-1 text-sm text-ink/70">{{ $p->description }}</p>
               <p class="mt-3 font-semibold">Rp {{ number_format($p->price, 0, ',', '.') }}</p>
             </div>
-          </article>
+          </a>
         @endforeach
       </div>
     @endif
@@ -57,7 +62,12 @@
       <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
         @foreach ($galleries as $g)
           <figure>
-            <img src="{{ asset('storage/'.$g->image) }}" alt="{{ $g->title }}" class="aspect-square w-full rounded-xl object-cover">
+            <div class="skeleton-box aspect-square w-full overflow-hidden rounded-xl">
+              <img src="{{ asset('storage/'.$g->image) }}" alt="{{ $g->title }}" loading="lazy" decoding="async"
+                   onload="this.closest('.skeleton-box').classList.add('is-loaded')"
+                   onerror="this.closest('.skeleton-box').classList.add('is-error')"
+                   class="skeleton-img h-full w-full object-cover transition duration-500">
+            </div>
             <figcaption class="mt-1 text-sm">{{ $g->title }}</figcaption>
           </figure>
         @endforeach
@@ -71,8 +81,15 @@
     <h2 class="font-display text-3xl font-bold">Dari dapur kami</h2>
     <div class="mt-8 grid gap-6 md:grid-cols-3">
       @foreach ($articles as $a)
-        <a href="{{ route('article.show', $a->slug) }}" class="block rounded-2xl bg-white p-5 hover:shadow-lg">
-          @if ($a->image)<img src="{{ asset('storage/'.$a->image) }}" alt="" class="mb-3 h-36 w-full rounded-lg object-cover">@endif
+        <a href="{{ route('article.show', $a->slug) }}" class="block rounded-2xl bg-white p-5 transition hover:shadow-lg">
+          @if ($a->image)
+            <div class="skeleton-box mb-3 h-36 w-full overflow-hidden rounded-lg">
+              <img src="{{ asset('storage/'.$a->image) }}" alt="{{ $a->title }}" loading="lazy" decoding="async"
+                   onload="this.closest('.skeleton-box').classList.add('is-loaded')"
+                   onerror="this.closest('.skeleton-box').classList.add('is-error')"
+                   class="skeleton-img h-full w-full object-cover transition duration-500">
+            </div>
+          @endif
           <p class="text-xs text-ink/50">{{ $a->created_at->translatedFormat('d F Y') }}</p>
           <h3 class="mt-1 font-display text-lg font-bold">{{ $a->title }}</h3>
           <p class="mt-2 text-sm text-ink/70">{{ $a->excerpt }}</p>

@@ -13,3 +13,45 @@ tailwind.config = {
   } }
 }
 </script>
+<style>
+  @keyframes skeleton-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  .skeleton-box {
+    position: relative;
+    background: linear-gradient(
+      90deg,
+      rgba(140, 47, 75, 0.08) 25%,
+      rgba(243, 213, 138, 0.35) 50%,
+      rgba(140, 47, 75, 0.08) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  }
+  .skeleton-box .skeleton-img {
+    opacity: 0;
+  }
+  .skeleton-box.is-loaded {
+    animation: none;
+    background: transparent;
+    min-height: 0;
+  }
+  .skeleton-box.is-error {
+    animation: none;
+    background: rgba(243, 213, 138, 0.25);
+    min-height: 0;
+  }
+  .skeleton-box.is-loaded .skeleton-img {
+    opacity: 1;
+  }
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.skeleton-box img').forEach((img) => {
+      if (img.complete) {
+        img.closest('.skeleton-box')?.classList.add(img.naturalWidth > 0 ? 'is-loaded' : 'is-error');
+      }
+    });
+  });
+</script>

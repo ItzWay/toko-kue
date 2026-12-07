@@ -66,9 +66,9 @@ class MediaStorage
 
     public static function serve(string $path): Response
     {
-        $path = ltrim($path, '/');
+        $path = self::normalizePath($path);
 
-        if ($path === '' || str_contains($path, '..') || str_contains($path, '\\')) {
+        if ($path === null) {
             abort(404);
         }
 
@@ -82,24 +82,91 @@ class MediaStorage
         } catch (\Throwable) {
         }
 
-        if (self::tableExists()) {
-            $file = DB::table('stored_files')
-                ->where('path', $path)
-                ->first(['mime_type', 'contents']);
-
-            if ($file) {
-                $binary = base64_decode($file->contents, true);
-                if ($binary !== false) {
-                    return response($binary, 200, [
-                        'Content-Type' => $file->mime_type ?: 'application/octet-stream',
-                        'Cache-Control' => 'public, max-age=31536000',
-                        'X-Content-Type-Options' => 'nosniff',
-                    ]);
-                }
-            }
+        $file = self::findStoredFile($path);
+        if ($file !== null) {
+            return response($file['binary'], 200, [
+                'Content-Type' => $file['mime_type'],
+                'Cache-Control' => 'public, max-age=31536000',
+                'X-Content-Type-Options' => 'nosniff',
+            ]);
         }
 
         abort(404);
+    }
+
+    /**
+     * Return a base64 data URI for embedding stored media in PDFs or inline HTML.
+     */
+    public static function dataUri(?string $path): ?string
+    {
+        $path = self::normalizePath($path);
+
+        if ($path === null) {
+            return null;
+        }
+
+        try {
+            $disk = Storage::disk('public');
+            if ($disk->exists($path)) {
+                $contents = $disk->get($path);
+                if ($contents !== null) {
+                    $mimeType = $disk->mimeType($path) ?: 'application/octet-stream';
+
+                    return 'data:'.$mimeType.';base64,'.base64_encode($contents);
+                }
+            }
+        } catch (\Throwable) {
+        }
+
+        $file = self::findStoredFile($path);
+        if ($file !== null) {
+            return 'data:'.$file['mime_type'].';base64,'.base64_encode($file['binary']);
+        }
+
+        return null;
+    }
+
+    private static function normalizePath(?string $path): ?string
+    {
+        if (! $path) {
+            return null;
+        }
+
+        $path = ltrim($path, '/');
+
+        if ($path === '' || str_contains($path, '..') || str_contains($path, '\\')) {
+            return null;
+        }
+
+        return $path;
+    }
+
+    /**
+     * @return array{mime_type: string, binary: string}|null
+     */
+    private static function findStoredFile(string $path): ?array
+    {
+        if (! self::tableExists()) {
+            return null;
+        }
+
+        $file = DB::table('stored_files')
+            ->where('path', $path)
+            ->first(['mime_type', 'contents']);
+
+        if (! $file) {
+            return null;
+        }
+
+        $binary = base64_decode($file->contents, true);
+        if ($binary === false) {
+            return null;
+        }
+
+        return [
+            'mime_type' => $file->mime_type ?: 'application/octet-stream',
+            'binary' => $binary,
+        ];
     }
 
     private static function tableExists(): bool

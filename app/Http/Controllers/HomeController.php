@@ -19,6 +19,14 @@ class HomeController extends Controller
         ]);
     }
 
+    public function product(Product $product)
+    {
+        return view('public.product', [
+            'profile' => CompanyProfile::first(),
+            'product' => $product,
+        ]);
+    }
+
     public function article(string $slug)
     {
         return view('public.article', [
